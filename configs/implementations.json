@@ -1,0 +1,12 @@
+{
+  "PrivCGS": "privcgs",
+  "LDPGen": "classical",
+  "TmF": "classical",
+  "PrivGraph": "classical",
+  "PrivHRG": "classical",
+  "DER": "classical",
+  "TriCycLe-GL": "tricycle-gaussian-ladder",
+  "DPGVAE": "dpg-cuda",
+  "DPGGAN": "dpg-cuda",
+  "PrivDPR": "privdpr-cuda"
+}

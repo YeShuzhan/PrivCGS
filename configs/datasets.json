@@ -1,0 +1,94 @@
+{
+  "ia-dnc-corecipient": {
+    "n_nodes": 906,
+    "n_edges": 10429,
+    "source_url": "https://networkrepository.com/ia-dnc-corecipient.php",
+    "input_sha256": [
+      "bf95bb596b3621f9a209f1af8c390a631c8fecb91780623ef4c0406c10f55aa2"
+    ]
+  },
+  "Polblogs": {
+    "n_nodes": 1224,
+    "n_edges": 16715,
+    "source_url": "https://www-personal.umich.edu/~mejn/netdata/",
+    "input_sha256": [
+      "95bf6f6ab1575f8687d8e2fb9641b09f43e705a674e8706eae508ae241fe9431",
+      "f7a3908071b8703f16252b07aa93e05366c974f7c8b643f173b9ae1bc85de508"
+    ]
+  },
+  "Facebook": {
+    "n_nodes": 4039,
+    "n_edges": 88234,
+    "source_url": "https://snap.stanford.edu/data/ego-Facebook.html",
+    "input_sha256": [
+      "a23ba0e1930d856fe71c3355969ca2a53756de3ea9ccae486fd7cb4294a59567",
+      "0abae749eec6d1d31ee667d2c82a027e7f2c5fa6453bdf00690bf8da794f8110"
+    ]
+  },
+  "HepTh": {
+    "n_nodes": 9875,
+    "n_edges": 25973,
+    "source_url": "https://snap.stanford.edu/data/ca-HepTh.html",
+    "input_sha256": [
+      "68aebe425efa4348f36cf18f4232fb3cfdc0b11383780b3cd39cf1e1377e35b7",
+      "ab96b613b245ca8de6ba90761364abe01bdfb55bccc9394604261569616e0365"
+    ]
+  },
+  "HepPh": {
+    "n_nodes": 12006,
+    "n_edges": 118489,
+    "source_url": "https://snap.stanford.edu/data/ca-HepPh.html",
+    "input_sha256": [
+      "859bd2795a1296dd5be5720e10105db79560a369ee75240f42a1dc6fa6f5c4ec",
+      "c9f873b0ebc2505ca318c0b903a06e93965c82aa6c2f61fe7a3e66bfc352efaf"
+    ]
+  },
+  "ego-Twitter": {
+    "n_nodes": 81306,
+    "n_edges": 1342296,
+    "source_url": "https://snap.stanford.edu/data/ego-Twitter.html",
+    "input_sha256": [
+      "0b06d6d60798c8eaf1dd7c0456976f09fc0a906e9df4196704c9126b19d16d9b"
+    ]
+  },
+  "ego-Gplus": {
+    "n_nodes": 107614,
+    "n_edges": 12238285,
+    "source_url": "https://snap.stanford.edu/data/ego-Gplus.html",
+    "input_sha256": [
+      "9ef8d04194eb70d67ddbcb66b46b08dd50674bc4002d0d38adebf75b8564d319"
+    ]
+  },
+  "actor-collaboration": {
+    "n_nodes": 382219,
+    "n_edges": 15038083,
+    "source_url": "https://konect.cc/networks/actor-collaboration/",
+    "input_sha256": [
+      "bbd9e6a958edaba39aff3d7b774c056b65e16504b591fd89c6e0f4d89bae3647"
+    ]
+  },
+  "Flickr-G": {
+    "n_nodes": 513969,
+    "n_edges": 3190452,
+    "source_url": "https://networkrepository.com/soc-flickr.php",
+    "input_sha256": [
+      "25094352cb4ab7763c729a8a2aabca3f3995cb764485a1c96713b4082a0d0664"
+    ]
+  },
+  "hollywood-2009": {
+    "n_nodes": 1139905,
+    "n_edges": 56375711,
+    "source_url": "https://sparse.tamu.edu/LAW/hollywood-2009",
+    "input_sha256": [
+      "8fff22d5c3797223ea8afa21e233eeb387fe3984cf198ba832e68287d2e88f02"
+    ]
+  },
+  "wiki-topcats": {
+    "n_nodes": 1791489,
+    "n_edges": 25444207,
+    "source_url": "https://snap.stanford.edu/data/wiki-topcats.html",
+    "input_sha256": [
+      "08b9587b636df21521efd55cd0857ed6ad990cdc459469f48b4c2d4852561231"
+    ]
+  }
+}

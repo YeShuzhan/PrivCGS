@@ -1,0 +1,24 @@
+{
+  "epsilon": [
+    0.5,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "delta": 1e-05,
+  "seeds": [
+    42,
+    520,
+    1314,
+    2024,
+    114514
+  ],
+  "neural_datasets": [
+    "ia-dnc-corecipient",
+    "Polblogs",
+    "Facebook",
+    "HepTh"
+  ]
+}
