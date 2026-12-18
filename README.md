@@ -4,13 +4,13 @@
 
 ## 1 Introduction
 
-This repository provides the official implementation of **PrivCGS** (*PrivCGS for Coherent Edge-Differentially Private Graph Synthesis*) together with the benchmark harnesses and adapters for nine representative baselines evaluated across 11 real-world networks.
+This repository provides the official implementation of **PrivCGS** (*PrivCGS for Coherent Edge-Differentially Private Graph Synthesis*) together with the benchmark harnesses and adapters for nine representative baselines evaluated across 11 real-world networks. The full technical report with complete proofs and extended experiments is available in [report.pdf](report.pdf).
 
 Under centralized $(\varepsilon, \delta)$-edge differential privacy, PrivCGS couples multiscale structural properties in three stages.
 
-1. **Private measurements** release noisy vertex degrees and edge count, learn communities via core–shell decomposition (annealed Gibbs bisection on a dense core with noise-aware split validation and sequential peripheral attachment sharing the community budget at a common Rényi order $\alpha^\star$), and adaptively select a degree cap to jointly measure projected wedges and closed wedges.
+1. **Private measurements** release noisy vertex degrees and edge count, discover communities via core–shell decomposition (annealed Gibbs bisection on a dense core with noise-aware split validation and sequential peripheral attachment sharing the community budget at a common Rényi order $\alpha^\star$), and adaptively select a degree cap to jointly measure projected wedges and closed wedges.
 2. **Degree recovery and integer block projection** fuse three edge-count estimates, recover a graphical degree sequence via mean-constrained EM, debias community block counts, and project them onto degree-consistent integer block quotas via an $L_1$ linear program with half-integral cycle rounding (with a Havel–Hakimi completeness fallback).
-3. **Closure-guided synthesis and refinement** derive simultaneous confidence intervals for original triangles and global clustering, calibrate a near-optimal joint minimax risk band fixed by the recovered wedge count, construct candidate simple graphs guided by community quotas and closure preferences, and refine closure via degree-preserving 2-switches.
+3. **Closure-guided synthesis and refinement** derive simultaneous confidence intervals for original triangles and global clustering, calibrate a near-optimal joint minimax risk band fixed by the recovered wedge count (with a zero-lower-bound normalized additive fallback when relative risk is undefined), construct candidate simple graphs guided by community quotas and closure preferences, and refine closure via degree-preserving 2-switches.
 
 The benchmark targets $(\varepsilon, \delta)$-edge differential privacy with $\delta = 10^{-5}$. PrivCGS uses its analytical single Rényi order $\alpha^\star$. The Gaussian baselines use $\rho$-zCDP calibration, which bounds Rényi divergence at that order by $\alpha^\star\rho$. Five classical baselines also expose their native pure $\varepsilon$-DP calibration. PrivHRG's finite Markov chain has **no established end-to-end privacy guarantee** in either calibration. See the [source notes](docs/sources.md) before enabling it.
 

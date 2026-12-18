@@ -38,15 +38,17 @@ def target_q(q, y, degree, labels, core_size, k, eta, p_core, m_fused, *, is_cor
                           qhat_l2_change=float(np.linalg.norm(corrected-q)))
 
 
-def calibrate_graph(target,labels,k,projected,q,seed,lo,hi,interval_status,native,check_degree,*,recovery=None):
+def calibrate_graph(target,labels,k,projected,q,seed,lo,hi,interval_status,native,check_degree,*,recovery=None,additive=None):
     midpoint=round((lo+hi)/2)
-    goal=min(midpoint,lo+.25*(hi-lo))
+    goal=additive.target if additive is not None else min(midpoint,lo+.25*(hi-lo))
     trials=[]
     best=None
     output=None
 
     def ranking(row):
         t=row["triangles"]
+        if additive is not None:
+            return (not additive.hit(t), abs(t-goal), row["tau"])
         return (not lo<=t<=hi,t<lo,abs(t-goal),row["tau"])
 
     def evaluate(tau):
@@ -97,14 +99,16 @@ def calibrate_graph(target,labels,k,projected,q,seed,lo,hi,interval_status,nativ
     reason=None
     if interval_status=="uninformative_interval":
         reason="uninformative_interval"
-    elif lo<=zero<=hi:
+    elif additive is not None and additive.hit(zero):
+        reason="inside_additive_band"
+    elif additive is None and lo<=zero<=hi:
         reason="inside_closure_interval"
-    elif zero>=midpoint:
+    elif additive is None and zero>=midpoint:
         reason="at_or_above_midpoint"
     else:
         for segment in range(1,5):
             low,high=float(segment-1),float(segment)
-            if evaluate(high)<lo:
+            if evaluate(high)<(goal if additive is not None else lo):
                 continue
             for _ in range(3):
                 if best["triangles"]==goal:

@@ -318,9 +318,11 @@ def synthesize(args, degree_projection, invert, native):
     timings["degree_projection_and_target_seconds"]=time.monotonic()-started
     started=time.monotonic()
     print("Direct G0 realization", flush=True)
+    from additive import policy_for
+    additive = policy_for(closure, args.zeta)
     raw, realization, selection = calibrate_graph(target,labels,k,projected,q,args.seed,
                                                   closure[1],closure[2],closure[3]["status"],native,check_degree,
-                                                  recovery=recovery)
+                                                  recovery=recovery, additive=additive)
     timings["beta_selection_seconds"]=time.monotonic()-started
     started=time.monotonic()
     print("Block alignment",flush=True)

@@ -111,6 +111,11 @@ def refine(dataset, edges, adjacency, target_degree, current, W, lo, hi, contrac
     L,U=contract['original_C_interval']
     A,B,tc=triangle_interval(contract)
     contract['JR_triangle_certificate']=tc
+    if A == 0 or L == 0:
+        from additive import policy_for
+        fallback = policy_for((W,lo,hi,contract), contract['alpha_per_cell'])
+        if fallback is not None:
+            return fallback.refine(dataset, edges, adjacency, target_degree, current, repair, tc)
     undefined = not (isfinite(L) and isfinite(U) and 0<L<=U and W>0 and lo<=hi and A is not None and 0<A<=B)
     if not lo<=current<=hi or undefined:
         status='JR_CLOSURE_DOMAIN_FAILURE' if not lo<=current<=hi else 'JR_UNDEFINED'

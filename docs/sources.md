@@ -4,7 +4,7 @@
 
 ## PrivCGS
 
-The [main implementation](../methods/privcgs/privcgs.py) releases noisy measurements and reconstructs a simple graph by post-processing. It uses mean-constrained degree recovery, integer block projection and closure-guided refinement. [Havel–Hakimi recovery](../methods/privcgs/hh_fallback.py) supplies a deterministic realization when projection or a construction probe fails. The [native kernel](../methods/privcgs/hh_native.cpp) breaks ties by working vertex ID. Refinement checks the degree sequence at each transition. A recovered graph can satisfy the degree sequence without matching every preferred block quota.
+The [main implementation](../methods/privcgs/privcgs.py) releases noisy measurements and reconstructs a simple graph by post-processing. It uses mean-constrained degree recovery, integer block projection and closure-guided refinement, with a [normalized additive fallback](../methods/privcgs/additive.py) when an informative closure interval has a zero lower endpoint. [Havel–Hakimi recovery](../methods/privcgs/hh_fallback.py) supplies a deterministic realization when projection or a construction probe fails. The [native kernel](../methods/privcgs/hh_native.cpp) breaks ties by working vertex ID. Refinement checks the degree sequence at each transition. A recovered graph can satisfy the degree sequence without matching every preferred block quota.
 
 ## Benchmarks
 

@@ -53,9 +53,38 @@ struct Signed {
 struct Stats {I attempted=0,accepted=0,gain=0,open_wedges=0,scanned=0,nonpositive=0,overshoot=0,kinds[5]={0,0,0,0,0},valid=0,reject_hard=0,reject_risk=0,cross=0,current=0;double seconds=0;};
 using Progress=void(*)(I,I,I,const I*);
 struct Policy {
- bool risk;I lo,hi,bandlo,bandhi,target;Nat a,b,den;Signed current_num;
- Policy(bool r,I l,I h,I bl,I bh,I t,const char* aa,const char* bb,const char* dd,I current):risk(r),lo(l),hi(h),bandlo(bl),bandhi(bh),target(t),a(Nat::parse(aa)),b(Nat::parse(bb)),den(Nat::parse(dd)),current_num(number(current)){}
- Signed number(I t)const{if(t<0)throw std::runtime_error("negative triangle count");Signed l(a.mul((U)t),den),r(den,b.mul((U)t));return l.cmp(r)>=0?l:r;}
+ bool risk;I lo,hi,bandlo,bandhi,target;
+ Nat a,b,den,offsetT,offsetC;
+ bool additive=false;
+ Signed current_num;
+ // The old wire format is one integer. Additive policies also send two offsets.
+ Signed initialize(const char* dd,I t) {
+  const std::string wire(dd);
+  auto split=wire.find(',');
+  den=Nat::parse(wire.substr(0,split).c_str());
+  if(split!=std::string::npos){
+   auto last=wire.find(',',split+1);
+   if(last==std::string::npos)throw std::runtime_error("missing additive offset");
+   offsetT=Nat::parse(wire.substr(split+1,last-split-1).c_str());
+   offsetC=Nat::parse(wire.substr(last+1).c_str());
+   additive=true;
+  }
+  return number(t);
+ }
+ Policy(bool r,I l,I h,I bl,I bh,I t,const char* aa,const char* bb,const char* dd,I current)
+  :risk(r),lo(l),hi(h),bandlo(bl),bandhi(bh),target(t),
+   a(Nat::parse(aa)),b(Nat::parse(bb)),current_num(initialize(dd,current)){}
+ Signed number(I t)const{
+  if(t<0)throw std::runtime_error("negative triangle count");
+  Nat x=a.mul((U)t),y=b.mul((U)t);
+  if(additive){
+   Signed T(x,offsetT),C(y,offsetC),down(den,x.cmp(y)<0?x:y);
+   const Signed& up=T.cmp(C)>=0?T:C;
+   return up.cmp(down)>=0?up:down;
+  }
+  Signed l(x,den),r(den,y);
+  return l.cmp(r)>=0?l:r;
+ }
  bool hit(I t)const{return risk?bandlo<=t&&t<=bandhi:lo<=t&&t<=hi;}
  bool allow(I old,I next,int direction,Stats& s){
   if(risk){++s.valid;if(next<lo||next>hi){++s.reject_hard;return false;}if(next==old||number(next).cmp(current_num)>=0){++s.reject_risk;return false;}return true;}

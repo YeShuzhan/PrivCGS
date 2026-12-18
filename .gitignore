@@ -21,6 +21,7 @@ reproduced/
 *.key
 
 *.pdf
+!report.pdf
 *.log
 *.zst
 *.gz
