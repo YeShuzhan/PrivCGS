@@ -146,4 +146,4 @@ python run.py --dry-run
 
 ## 6 License
 
-Project-owned code listed in [LICENSE](LICENSE) is released under the MIT License. Third-party baseline code and dependencies remain under their respective licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Project-owned code listed in [LICENSE](LICENSE) is released under the MIT + NO CLAUDE License (MITNC-1.0, `LicenseRef-MITNC-1.0`). Third-party baseline code and dependencies remain under their respective licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
